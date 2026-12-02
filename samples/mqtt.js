@@ -36,9 +36,9 @@ module.exports = class extends MatrixCommand {
 
         yargs.option('textColor',   {describe: 'Text color', default:'red'});
         yargs.option('emojiSize',   {describe: 'Size of emojis relative to matrix height', default:0.75});
-        yargs.option('fontStyle',   {describe: 'Font style', default:'bold'});
-        yargs.option('fontName',    {describe: 'Font name', default:'Arial'});
-        yargs.option('scrollDelay', {describe: 'Scrolling speed', type:'number', default:10});
+        yargs.option('fontStyle',   {describe: 'Font style', default:(process.env.FONT_STYLE || 'bold')});
+        yargs.option('fontName',    {describe: 'Font name', default:(process.env.FONT_NAME || 'Arial')});
+        yargs.option('scrollDelay', {describe: 'Scrolling speed', type:'number', default:Number(process.env.SCROLL_DELAY || 10)});
     }
 
 	
@@ -54,7 +54,7 @@ module.exports = class extends MatrixCommand {
 
 		this.debug(`Displaying animation '${name}' with payload ${JSON.stringify(options)}...`);
 
-		this.queue.enqueue(new Animation({...options, ...this.argv}));
+		this.queue.enqueue(new Animation({...this.argv, ...options}));
 	}    
 
 	async start() {
