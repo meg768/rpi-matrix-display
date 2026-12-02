@@ -2,7 +2,7 @@
     "matrix": {
         "led-gpio-mapping":"regular",
         "led-rows": 32,
-        "led-cols": 32,
+        "led-cols": 64,
         "led-chain": 1,
         "led-parallel":1,
         "led-multiplexing":0,
